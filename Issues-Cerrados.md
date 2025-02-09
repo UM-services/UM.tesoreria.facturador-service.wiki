@@ -1,5 +1,96 @@
 # Issues Cerrados - Servicio Facturador
 
+## #31: docs(readme): enhance project documentation with comprehensive README
+**Creado:** 2025-02-09T21:02:01+00:00
+**Cerrado:** 2025-02-09T21:02:25+00:00
+
+**Milestone:** Documentación Proyecto
+
+**Labels:** documentation
+
+📝 Update README with detailed project information
+
+- Add status badges:
+  - CI/CD pipeline
+  - GitHub Pages deployment
+- Add comprehensive sections:
+  - Detailed service description
+  - Updated tech stack
+  - Documentation links
+  - Main endpoints list
+  - Development guide
+  - Installation steps
+  - Author information
+
+Tech stack versions updated:
+- Java 21
+- Spring Boot 3.4.2
+- Spring Cloud 2024.0.0
+- Kotlin 2.1.10
+
+Closes #30
+
+---
+
+## #30: Actualización y Mejora del README
+**Creado:** 2025-02-09T21:00:03+00:00
+**Cerrado:** 2025-02-09T21:02:26+00:00
+
+**Milestone:** Documentación Proyecto
+
+**Labels:** documentation, enhancement
+
+# 📝 Actualización y Mejora del README
+
+## Descripción
+Se requiere actualizar el README del proyecto para proporcionar una documentación más completa y profesional, incluyendo badges de estado, descripción detallada, stack tecnológico y guías de instalación.
+
+## Cambios Propuestos
+
+### Badges de Estado
+- Pipeline CI/CD
+- Estado de GitHub Pages
+
+### Secciones Nuevas
+- Descripción detallada del servicio
+- Stack tecnológico actualizado
+- Enlaces a documentación
+- Lista de endpoints principales
+- Guía de desarrollo e instalación
+- Información de autoría
+
+### Contenido Técnico
+- Requisitos del sistema
+- Comandos de instalación
+- Versiones actualizadas:
+  - Java 21
+  - Spring Boot 3.4.2
+  - Spring Cloud 2024.0.0
+  - Kotlin 2.1.10
+
+## Tareas
+- [x] Agregar badges de estado
+- [x] Escribir descripción del servicio
+- [x] Documentar stack tecnológico
+- [x] Listar endpoints principales
+- [x] Agregar guía de instalación
+- [x] Incluir información de autoría
+- [ ] Validar enlaces
+- [ ] Revisar formato
+
+## Impacto
+- Mejor documentación inicial del proyecto
+- Facilidad de onboarding para nuevos desarrolladores
+- Visibilidad del estado del proyecto
+- Guía clara de instalación y uso
+
+## Notas Adicionales
+- Mantener actualizado con nuevos endpoints
+- Revisar periódicamente versiones listadas
+- Considerar agregar sección de contribución
+
+---
+
 ## #29: docs(pages): implement GitHub Pages and automated documentation
 **Creado:** 2025-02-09T20:45:52+00:00
 **Cerrado:** 2025-02-09T20:46:08+00:00
