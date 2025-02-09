@@ -1,0 +1,589 @@
+# Issues Cerrados - Servicio Facturador
+
+## #29: docs(pages): implement GitHub Pages and automated documentation
+**Creado:** 2025-02-09T20:45:52+00:00
+**Cerrado:** 2025-02-09T20:46:08+00:00
+
+**Milestone:** Documentación Proyecto
+
+**Labels:** documentation
+
+📝 Add GitHub Pages with automated documentation system
+
+- Add GitHub Actions workflow for Pages deployment
+- Configure Jekyll for documentation site
+- Implement Python scripts for:
+  - GitHub data fetching
+  - Documentation generation
+  - Wiki updates
+- Refactor receipt sending endpoints:
+  - /sendOne/pago/{chequeraPagoId}
+  - /sendOne/recibo/{facturacionElectronicaId}
+
+BREAKING CHANGE: New Python dependencies required:
+- PyGithub
+- markdown2
+- jinja2
+- requests
+
+Requires environment setup:
+- GITHUB_TOKEN
+- WIKI_TOKEN
+
+Closes #28
+
+---
+
+## #28: Implementación de GitHub Pages y Documentación Automatizada
+**Creado:** 2025-02-09T20:43:03+00:00
+**Cerrado:** 2025-02-09T20:46:10+00:00
+
+**Milestone:** Documentación Proyecto
+
+**Labels:** documentation, enhancement
+
+# 📝 Implementación de GitHub Pages y Documentación Automatizada
+
+## Descripción
+Se requiere implementar GitHub Pages para generar y mantener documentación automatizada del proyecto, incluyendo un sistema de generación de wiki y documentación basado en issues y milestones.
+
+## Cambios Propuestos
+
+### GitHub Actions
+- Implementar workflow `pages.yml` para:
+  - Despliegue automático de GitHub Pages
+  - Generación de documentación basada en issues y milestones
+  - Actualización automática de wiki
+  - Ejecución diaria y en eventos específicos
+
+### Documentación
+- Configurar Jekyll para GitHub Pages
+- Implementar estructura base de documentación
+- Crear scripts de Python para:
+  - Obtención de datos de GitHub
+  - Generación de documentación
+  - Actualización de wiki
+
+### Endpoints
+- Refactorizar endpoint de envío de recibos:
+  - `/sendOne/pago/{chequeraPagoId}`
+  - `/sendOne/recibo/{facturacionElectronicaId}`
+
+## Tareas
+- [x] Configurar GitHub Actions workflow
+- [x] Implementar scripts de Python
+- [x] Configurar Jekyll
+- [x] Crear estructura base de docs
+- [x] Refactorizar endpoints
+- [ ] Validar generación automática
+- [ ] Documentar nuevo sistema
+
+## Impacto
+- Documentación actualizada automáticamente
+- Mejor trazabilidad de cambios
+- Endpoints más específicos y claros
+- Integración continua de documentación
+
+## Notas Técnicas
+- Requiere configuración de secrets:
+  - `GITHUB_TOKEN`
+  - `WIKI_TOKEN`
+- Python 3.11 requerido para scripts
+- Dependencias Python:
+  - PyGithub
+  - markdown2
+  - jinja2
+  - requests
+
+---
+
+## #27: chore(deps): update project dependencies and improve logging
+**Creado:** 2025-02-09T16:29:28+00:00
+**Cerrado:** 2025-02-09T16:29:48+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+📦 Update core dependencies and enhance system features
+
+- Update core versions:
+  - Spring Boot: 3.4.1 → 3.4.2
+  - Kotlin: 2.1.0 → 2.1.10
+  - SpringDoc OpenAPI: 2.8.3 → 2.8.4
+
+- Replace validation dependencies:
+  - Remove hibernate-validator and jakarta.validation-api
+  - Add spring-boot-starter-validation
+
+- Enhance caching system:
+  - Add spring-boot-starter-cache
+  - Update Caffeine integration
+
+- Add new features:
+  - New endpoint /sendOne/{chequeraPagoId}
+  - Improve logging messages
+  - Update application banner
+
+No breaking changes.
+
+Closes #26
+
+---
+
+## #26: Actualización de Dependencias y Mejoras en el Sistema
+**Creado:** 2025-02-09T16:27:45+00:00
+**Cerrado:** 2025-02-09T16:29:50+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+# 📦 Actualización de Dependencias y Mejoras en el Sistema
+
+## Descripción
+Se requiere actualizar las dependencias del proyecto a sus últimas versiones estables y realizar mejoras en la gestión de dependencias y logging del sistema.
+
+## Actualizaciones Propuestas
+### Versiones Core
+- Spring Boot: 3.4.1 → 3.4.2
+- Kotlin: 2.1.0 → 2.1.10
+- SpringDoc OpenAPI: 2.8.3 → 2.8.4
+
+### Cambios en Dependencias
+- Reemplazo de dependencias de validación:
+  - Eliminar `hibernate-validator` y `jakarta.validation-api`
+  - Agregar `spring-boot-starter-validation`
+- Mejoras en el sistema de caché:
+  - Agregar `spring-boot-starter-cache`
+  - Actualizar integración con Caffeine
+
+### Mejoras Funcionales
+- Nuevo endpoint `/sendOne/{chequeraPagoId}` para reenvío de recibos
+- Mejoras en el sistema de logging
+- Actualización del banner de la aplicación
+
+## Tareas
+- [x] Actualizar versiones de dependencias core
+- [x] Migrar sistema de validación a starter de Spring Boot
+- [x] Implementar nuevo endpoint para reenvío
+- [x] Mejorar mensajes de logging
+- [x] Actualizar banner
+- [ ] Realizar pruebas de integración
+- [ ] Validar compatibilidad
+
+## Impacto
+- Mejora en la gestión de dependencias
+- Sistema de validación más integrado con Spring Boot
+- Mejor trazabilidad con logs mejorados
+- Nueva funcionalidad para reenvío de recibos
+
+## Notas Adicionales
+- No se requieren cambios en la configuración
+- Compatible con versiones anteriores
+- Se mantiene la funcionalidad existente
+
+---
+
+## #25: feat(rabbitmq): implementar JSON message converter y endpoint de prueba
+**Creado:** 2025-01-20T11:52:40+00:00
+**Cerrado:** 2025-01-20T11:53:01+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+# Descripción
+Implementa la configuración de RabbitMQ para soportar serialización JSON y agrega un endpoint de prueba para el envío de recibos electrónicos.
+
+# Cambios Realizados
+- ✨ Agrega Jackson2JsonMessageConverter para serialización JSON en RabbitMQ
+- 🔧 Configura colas persistentes recibo_queue y tester_queue
+- ✨ Implementa nuevo endpoint GET /testInvoiceQueue/{facturaElectronicaId}
+- 📦 Agrega dependencias necesarias:
+  - Hibernate Validator
+  - Jakarta Validation API
+  - Caffeine Cache
+
+# Testing
+- ✅ Verificada serialización JSON de mensajes
+- ✅ Probado endpoint con diferentes IDs
+- ✅ Validada persistencia de mensajes en cola
+
+# Breaking Changes
+N/A
+
+# Dependencias
+- spring-amqp
+- jackson-databind
+- hibernate-validator
+- jakarta.validation-api
+- caffeine
+
+Closes #24
+
+---
+
+## #24: Configuración de RabbitMQ y Endpoint de Prueba
+**Creado:** 2025-01-20T11:42:35+00:00
+**Cerrado:** 2025-01-20T11:53:03+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+# Configuración de RabbitMQ y Endpoint de Prueba
+
+## 🎯 Objetivo
+Implementar la configuración inicial de RabbitMQ con soporte JSON y agregar un endpoint de prueba para el envío de recibos.
+
+## 📋 Cambios Realizados
+
+### Dependencias Agregadas
+- Hibernate Validator 9.0.0.CR1
+- Jakarta Validation API 3.1.0
+- Caffeine Cache 3.2.0
+
+### RabbitMQ Configuration
+- Implementado `Jackson2JsonMessageConverter` para serialización JSON
+- Configuradas colas persistentes:
+  - `recibo_queue`
+  - `tester_queue`
+
+### Nuevo Endpoint
+- Agregado endpoint de prueba: `GET /testInvoiceQueue/{facturaElectronicaId}`
+- Implementado método `testInvoiceQueue` en `FacturadorService`
+
+## 💻 Código Implementado
+
+### RabbitMQConfig
+
+```java
+@Bean
+public MessageConverter jsonMessageConverter() {
+return new Jackson2JsonMessageConverter();
+}
+```
+
+### FacturadorController
+
+```java
+@GetMapping("/testInvoiceQueue/{facturaElectronicaId}")
+public ResponseEntity<Void> testInvoiceQueue(@PathVariable Long facturaElectronicaId) {
+service.testInvoiceQueue(facturaElectronicaId);
+return ResponseEntity.ok().build();
+}
+```
+
+## ✅ Testing
+- [ ] Verificar serialización JSON de mensajes
+- [ ] Probar endpoint con diferentes IDs
+- [ ] Validar persistencia de mensajes en cola
+
+## 📝 Notas
+- La configuración permite el envío de objetos DTO complejos a RabbitMQ
+- El endpoint de prueba facilita la verificación del sistema de colas
+
+## 🔄 Rollback Plan
+En caso de problemas:
+1. Revertir cambios en RabbitMQConfig
+2. Eliminar nuevo endpoint
+3. Remover dependencias agregadas
+
+## 👥 Reviewers Needed
+- Backend Developer
+- DevOps Engineer
+
+## 🏷️ Labels
+- enhancement
+- rabbitmq
+- configuration
+
+---
+
+## #23: feat(queue): implement RabbitMQ integration for async receipt processing
+**Creado:** 2025-01-16T17:46:11+00:00
+**Cerrado:** 2025-01-16T17:47:20+00:00
+
+**Labels:** enhancement
+
+✨ Add RabbitMQ integration for asynchronous receipt handling
+
+- Add Spring AMQP dependency
+- Configure RabbitMQ connection settings
+- Create persistent queues configuration:
+  - recibo_queue: Main queue for receipt processing
+  - tester_queue: Testing queue for validation
+- Implement queue service for message handling
+- Add test endpoint for system validation
+- Update springdoc-openapi version to 2.8.3
+- Refactor logging methods for better code organization
+
+BREAKING CHANGE: New RabbitMQ dependency requires running RabbitMQ instance Configuration needed in bootstrap.yml:
+  - host: rabbitmq
+  - port: 5672
+  - username: admin
+  - password: admin
+
+Closes #22
+
+---
+
+## #22: Integración de RabbitMQ para el procesamiento asíncrono de recibos
+**Creado:** 2025-01-16T17:40:30+00:00
+**Cerrado:** 2025-01-16T17:47:22+00:00
+
+**Labels:** enhancement
+
+# 🐰 Integración de RabbitMQ para el procesamiento asíncrono de recibos
+
+## Descripción
+Se requiere implementar un sistema de mensajería asíncrona utilizando RabbitMQ para el procesamiento de recibos electrónicos. Esta implementación permitirá desacoplar el proceso de facturación del envío de recibos, mejorando la escalabilidad y rendimiento del sistema.
+
+## Cambios Propuestos
+- Agregar dependencia de Spring AMQP para soporte de RabbitMQ
+- Configurar conexión a RabbitMQ en `bootstrap.yml`
+- Crear configuración de colas RabbitMQ:
+  - `recibo_queue`: Cola principal para procesamiento de recibos
+  - `tester_queue`: Cola de pruebas para validación
+- Implementar servicio de encolamiento de mensajes
+- Agregar endpoint de prueba para validación del sistema
+
+## Configuración Técnica
+### RabbitMQ
+- Host: rabbitmq
+- Puerto: 5672
+- Usuario: admin
+- Password: admin
+
+### Dependencias
+
+```xml
+<dependency>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-amqp</artifactId>
+</dependency>
+```
+
+
+## Tareas
+- [x] Configurar dependencias Maven
+- [x] Implementar configuración de RabbitMQ
+- [x] Crear colas persistentes
+- [x] Implementar servicio de encolamiento
+- [x] Agregar endpoint de prueba
+- [ ] Documentar API
+- [ ] Realizar pruebas de integración
+- [ ] Validar manejo de errores
+
+## Impacto
+- Mejora en el rendimiento del sistema al procesar recibos de manera asíncrona
+- Mejor manejo de carga en momentos de alto tráfico
+- Desacoplamiento de servicios para mejor mantenibilidad
+
+## Notas Adicionales
+- Se requiere tener RabbitMQ corriendo en el ambiente de desarrollo
+- Considerar monitoreo de colas para producción
+- Evaluar políticas de retry para mensajes fallidos
+
+---
+
+## #21: build(deps): bump spring-boot-starter-parent from 3.4.0 to 3.4.1
+**Creado:** 2024-12-29T17:25:50+00:00
+**Cerrado:** 2024-12-29T17:26:14+00:00
+
+**Labels:** enhancement
+
+Sin descripción
+
+---
+
+## #20: Actualización de Spring Boot a la versión 3.4.1
+**Creado:** 2024-12-29T17:23:41+00:00
+**Cerrado:** 2024-12-29T17:26:15+00:00
+
+**Labels:** enhancement
+
+## 📦 Actualización de Spring Boot a la versión 3.4.1
+
+### Descripción
+Actualización de la versión de Spring Boot de 3.4.0 a 3.4.1 en el archivo `pom.xml`.
+
+### Cambios realizados
+- Se modificó la versión del `spring-boot-starter-parent` de `3.4.0` a `3.4.1`
+
+### Motivación
+Mantener el proyecto actualizado con la última versión de Spring Boot para beneficiarnos de:
+- Correcciones de bugs
+- Mejoras de seguridad
+- Optimizaciones de rendimiento
+
+### Tipo de cambio
+- [x] Actualización de dependencia
+- [ ] Nueva funcionalidad
+- [ ] Corrección de bug
+- [ ] Documentación
+
+### Checklist
+- [ ] Ejecutar suite de tests
+- [ ] Verificar que la aplicación inicia correctamente
+- [ ] Revisar logs en busca de errores
+- [ ] Actualizar documentación si es necesario
+
+### Referencias
+- [Spring Boot 3.4.1 Release Notes](https://github.com/spring-projects/spring-boot/releases/tag/v3.4.1)
+
+---
+
+## #19: Upgrading versions spring boot 3.4.0 - spring cloud 2024.0.0 - spring…
+**Creado:** 2024-12-06T08:00:23+00:00
+**Cerrado:** 2024-12-06T08:00:30+00:00
+
+…doc 2.7.0
+
+---
+
+## #18: Upgrading versions
+**Creado:** 2024-11-16T15:43:55+00:00
+**Cerrado:** 2024-11-16T15:44:21+00:00
+
+Sin descripción
+
+---
+
+## #17: Upgrading versions
+**Creado:** 2024-10-02T09:16:50+00:00
+**Cerrado:** 2024-10-02T09:17:01+00:00
+
+Sin descripción
+
+---
+
+## #16: Configuration changed
+**Creado:** 2024-09-11T18:44:30+00:00
+**Cerrado:** 2024-09-11T18:44:38+00:00
+
+Sin descripción
+
+---
+
+## #15: Thining Dockerfile
+**Creado:** 2024-09-09T09:15:31+00:00
+**Cerrado:** 2024-09-09T09:15:37+00:00
+
+Sin descripción
+
+---
+
+## #14: Desdobla endpoint de facturas pendientes y agrega task scheduler
+**Creado:** 2024-08-10T18:03:01+00:00
+**Cerrado:** 2024-08-10T18:03:08+00:00
+
+Sin descripción
+
+---
+
+## #13: Log Pago
+**Creado:** 2024-07-28T21:54:51+00:00
+**Cerrado:** 2024-07-28T21:54:59+00:00
+
+Sin descripción
+
+---
+
+## #12: Arreglando la lectura del registro de pago, que a veces no lee la cuo…
+**Creado:** 2024-07-28T20:04:38+00:00
+**Cerrado:** 2024-07-28T20:04:46+00:00
+
+…ta, entonces la fuerza
+
+---
+
+## #11: Expanding period to make invoices
+**Creado:** 2024-07-28T18:49:08+00:00
+**Cerrado:** 2024-07-28T18:49:13+00:00
+
+Sin descripción
+
+---
+
+## #10: Implementando facturador
+**Creado:** 2024-07-28T14:35:40+00:00
+**Cerrado:** 2024-07-28T14:35:49+00:00
+
+Sin descripción
+
+---
+
+## #9: Upgrading versiones and moving to eureka
+**Creado:** 2024-07-22T00:09:01+00:00
+**Cerrado:** 2024-07-22T00:09:30+00:00
+
+Sin descripción
+
+---
+
+## #8: Changing packages name
+**Creado:** 2024-07-13T16:20:30+00:00
+**Cerrado:** 2024-07-13T16:20:38+00:00
+
+Sin descripción
+
+---
+
+## #7: Configuración agregada
+**Creado:** 2024-07-13T15:54:21+00:00
+**Cerrado:** 2024-07-13T15:54:25+00:00
+
+Sin descripción
+
+---
+
+## #6: Patcheando el código, revisar después
+**Creado:** 2024-07-13T15:41:15+00:00
+**Cerrado:** 2024-07-13T15:41:23+00:00
+
+Sin descripción
+
+---
+
+## #5: 2024 07 13 deleting config server
+**Creado:** 2024-07-13T15:30:16+00:00
+**Cerrado:** 2024-07-13T15:30:21+00:00
+
+Sin descripción
+
+---
+
+## #4: Chequera Pago DTO Added
+**Creado:** 2024-04-03T23:21:39+00:00
+**Cerrado:** 2024-04-03T23:21:50+00:00
+
+Sin descripción
+
+---
+
+## #3: kotlin updated
+**Creado:** 2024-03-31T14:41:18+00:00
+**Cerrado:** 2024-03-31T14:41:24+00:00
+
+Sin descripción
+
+---
+
+## #2: Dockerfile added
+**Creado:** 2024-02-27T19:56:51+00:00
+**Cerrado:** 2024-02-27T19:56:57+00:00
+
+Sin descripción
+
+---
+
+## #1: Create maven.yml
+**Creado:** 2024-02-27T19:53:55+00:00
+**Cerrado:** 2024-02-27T19:54:02+00:00
+
+Sin descripción
+
+---
+
