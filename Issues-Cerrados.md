@@ -1,5 +1,96 @@
 # Issues Cerrados - Servicio Facturador
 
+## #33: feat(queue): enhance RabbitMQ with transactions and retry policies
+**Creado:** 2025-02-12T00:31:54+00:00
+**Cerrado:** 2025-02-12T00:32:23+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+🔄 Improve queue management and reliability
+
+- Add transaction management:
+  - Implement RabbitTransactionManager
+  - Add spring-tx dependency
+  - Create dedicated ReciboQueueService
+
+- Configure retry policies:
+  - Exponential backoff: 500ms → 10s
+  - Max 3 attempts
+  - Channel timeout: 1s
+
+- Optimize connection settings:
+  - Channel cache size: 5
+  - Channel cache mode
+  - Connection timeouts
+
+- Refactor FacturadorService:
+  - Move queue logic to ReciboQueueService
+  - Add transactional support
+  - Clean up dependencies
+
+No breaking changes.
+
+Closes #32
+
+---
+
+## #32: Mejora en la Gestión de Colas RabbitMQ y Transacciones
+**Creado:** 2025-02-12T00:28:23+00:00
+**Cerrado:** 2025-02-12T00:32:24+00:00
+
+**Milestone:** Sistema de Envío de Recibos Electrónicos
+
+**Labels:** enhancement
+
+# 🔄 Mejora en la Gestión de Colas RabbitMQ y Transacciones
+
+## Descripción
+Se requiere mejorar la gestión de colas RabbitMQ implementando un manejo transaccional, políticas de reintento y una mejor configuración de conexiones.
+
+## Cambios Propuestos
+
+### Configuración RabbitMQ
+- Implementar RabbitTransactionManager
+- Configurar políticas de reintento:
+  - Backoff exponencial: 500ms → 10s
+  - Máximo 3 intentos
+- Optimizar conexiones:
+  - Cache de 5 canales
+  - Timeout de 1s por canal
+  - Modo de caché por canal
+
+### Refactorización de Servicios
+- Crear ReciboQueueService dedicado
+- Implementar manejo transaccional
+- Mover lógica de cola desde FacturadorService
+
+### Dependencias
+- Agregar spring-tx para soporte transaccional
+
+## Tareas
+- [x] Agregar configuración de transacciones
+- [x] Implementar políticas de reintento
+- [x] Configurar connection factory
+- [x] Crear ReciboQueueService
+- [x] Refactorizar FacturadorService
+- [ ] Probar manejo de errores
+- [ ] Validar transacciones
+
+## Impacto
+- Mejor manejo de errores
+- Mayor confiabilidad en envío de mensajes
+- Optimización de recursos
+- Código más mantenible
+
+## Notas Técnicas
+- Requiere spring-tx
+- Compatible con versión actual
+- No afecta APIs existentes
+
+---
+
 ## #31: docs(readme): enhance project documentation with comprehensive README
 **Creado:** 2025-02-09T21:02:01+00:00
 **Cerrado:** 2025-02-09T21:02:25+00:00
